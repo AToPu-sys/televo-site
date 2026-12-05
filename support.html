@@ -209,6 +209,27 @@
       <p>Calls are encrypted between the two phones with DTLS-SRTP. When a direct connection isn't possible, a relay server passes the encrypted stream along without being able to decrypt it.</p>
     </details>
 
+    <details id="televo-protocol">
+      <summary>What is Televo Protocol?</summary>
+      <p>Televo Protocol is the new encryption for Secret Chats, Secret Groups and files. It is coming in the next updates; until it is switched on, Secret Chats work as described above.</p>
+      <p>What it changes, in plain words:</p>
+      <ul>
+        <li><strong>A new key for every message.</strong> Each key is deleted once the message is read, so a key stolen today can't open yesterday's messages.</li>
+        <li><strong>Chats heal themselves.</strong> If a key ever leaks, the keys change completely after a couple of messages back and forth.</li>
+        <li><strong>Ready for quantum computers,</strong> and the protection is renewed as you talk, not only when a chat starts.</li>
+        <li><strong>Secret Chats on all your devices,</strong> including Televo Web, without the server being able to add a device of its own.</li>
+        <li><strong>Secret Groups,</strong> where someone who leaves can't read what comes after.</li>
+        <li><strong>The server can't tell</strong> a short "ok" from a long message, and can't move a message from one chat to another.</li>
+      </ul>
+      <p>It isn't home-made cryptography: it's built on designs that Signal, WhatsApp and Apple use, with standard, published algorithms.</p>
+    </details>
+
+    <details>
+      <summary>Televo Protocol, technically</summary>
+      <p>One-to-one: PQXDH key agreement (X25519 + ML-KEM-768) using signed prekeys, then the Double Ratchet with a fresh key per message, plus a post-quantum ML-KEM-768 step mixed into the ratchet after 50 messages or 24 hours. Messages are encrypted with XChaCha20-Poly1305, padded to size buckets, with the header and the chat's ID as associated data. Several devices share one account identity; every device's prekeys are signed with it together with the device number, and a new device is linked by scanning a QR code. Groups use sender keys with Ed25519 signatures, rotated when someone leaves and every 7 days. Each file has its own key and a SHA-256 check.</p>
+      <p>The full specification and the code are public: <a href="https://github.com/AToPu-sys/televo/blob/main/docs/televo-protocol/README.md">Televo Protocol 1.0 specification</a>.</p>
+    </details>
+
     <details>
       <summary>What can Televo see, even in Secret Chats?</summary>
       <p>Like every messenger that delivers messages through servers, we see who sends a message to whom and when, your email and phone number, and which devices are signed in to your account. Our <a href="/privacy">Privacy Policy</a> lists everything we keep and for how long.</p>
@@ -216,12 +237,12 @@
 
     <details>
       <summary>Has Televo's encryption been audited?</summary>
-      <p>Not by an independent firm yet. The code is public so anyone can check it, and the Secret Chat design uses standard, published algorithms rather than anything home-grown. Found a problem? Write to <a href="mailto:hello@gettelevo.space?subject=Televo%20security%20report">hello@gettelevo.space</a>.</p>
+      <p>Not by an independent firm yet. The code and the <a href="#televo-protocol">Televo Protocol</a> specification are public so anyone can check them, and both use standard, published designs rather than anything home-grown. An independent audit comes before Televo Protocol is switched on for everyone. Found a problem? Write to <a href="mailto:hello@gettelevo.space?subject=Televo%20security%20report">hello@gettelevo.space</a>.</p>
     </details>
 
     <details>
       <summary>What's coming next?</summary>
-      <p>Group calls, message search and reactions, clearer call audio, and Secret Chat keys that change as you talk, so one stolen key can't open old messages.</p>
+      <p><a href="#televo-protocol">Televo Protocol</a> for Secret Chats, Secret Groups and Secret Chats on Televo Web, then group calls, message search and reactions.</p>
     </details>
 
     <h2>Using Televo</h2>
@@ -363,6 +384,27 @@
       <p>Звонки шифруются между двумя телефонами (DTLS-SRTP). Если прямое соединение невозможно, сервер-ретранслятор передаёт зашифрованный поток, не имея возможности его расшифровать.</p>
     </details>
 
+    <details id="televo-protocol-ru">
+      <summary>Что такое Televo Protocol?</summary>
+      <p>Televo Protocol — новое шифрование для Секретных чатов, Секретных групп и файлов. Оно появится в ближайших обновлениях; пока его не включили, Секретные чаты работают так, как описано выше.</p>
+      <p>Что меняется, простыми словами:</p>
+      <ul>
+        <li><strong>Новый ключ на каждое сообщение.</strong> Ключ удаляется сразу после прочтения, поэтому украденный сегодня ключ не откроет вчерашние сообщения.</li>
+        <li><strong>Чат сам «заживает».</strong> Если ключ всё-таки утёк, после пары сообщений туда-обратно ключи полностью меняются.</li>
+        <li><strong>Защита от квантовых компьютеров,</strong> и она обновляется по ходу разговора, а не только при создании чата.</li>
+        <li><strong>Секретные чаты на всех ваших устройствах,</strong> включая Televo Web, и сервер не сможет тайно добавить своё устройство.</li>
+        <li><strong>Секретные группы:</strong> тот, кто вышел, не прочитает то, что напишут после.</li>
+        <li><strong>Сервер не отличит</strong> короткое «ок» от длинного письма и не сможет перенести сообщение из одного чата в другой.</li>
+      </ul>
+      <p>Это не самодельная криптография: протокол построен на решениях, которые используют Signal, WhatsApp и Apple, и на стандартных открытых алгоритмах.</p>
+    </details>
+
+    <details>
+      <summary>Televo Protocol технически</summary>
+      <p>Личные чаты: обмен ключами PQXDH (X25519 + ML-KEM-768) через подписанные предключи, затем Double Ratchet с новым ключом на каждое сообщение и постквантовым шагом ML-KEM-768, который подмешивается после 50 сообщений или через сутки. Сообщения шифруются XChaCha20-Poly1305, дополняются до стандартного размера, заголовок и ID чата защищены от изменений. У всех устройств аккаунта общий ключ личности; предключи каждого устройства подписаны им вместе с номером устройства, новое устройство подключается по QR-коду. Группы используют ключи отправителя (sender keys) с подписями Ed25519, которые меняются, когда кто-то выходит, и раз в 7 дней. У каждого файла свой ключ и проверка SHA-256.</p>
+      <p>Полная спецификация и код открыты: <a href="https://github.com/AToPu-sys/televo/blob/main/docs/televo-protocol/README.md">спецификация Televo Protocol 1.0</a> (на английском).</p>
+    </details>
+
     <details>
       <summary>Что Televo видит даже в Секретных чатах?</summary>
       <p>Как любой мессенджер, который доставляет сообщения через серверы, мы видим, кто кому и когда пишет, вашу почту и номер телефона и какие устройства вошли в аккаунт. В <a href="/privacy">Политике конфиденциальности</a> перечислено всё, что мы храним, и как долго.</p>
@@ -370,12 +412,12 @@
 
     <details>
       <summary>Проходило ли шифрование Televo аудит?</summary>
-      <p>Независимого аудита пока не было. Код открыт, чтобы любой мог его проверить, а Секретные чаты построены на стандартных опубликованных алгоритмах, без самодельной криптографии. Нашли проблему? Напишите на <a href="mailto:hello@gettelevo.space?subject=Televo%20security%20report">hello@gettelevo.space</a>.</p>
+      <p>Независимого аудита пока не было. Код и спецификация <a href="#televo-protocol-ru">Televo Protocol</a> открыты, чтобы любой мог их проверить, и построены на стандартных опубликованных решениях, без самодельной криптографии. Независимый аудит пройдёт до того, как Televo Protocol включат для всех. Нашли проблему? Напишите на <a href="mailto:hello@gettelevo.space?subject=Televo%20security%20report">hello@gettelevo.space</a>.</p>
     </details>
 
     <details>
       <summary>Что будет дальше?</summary>
-      <p>Групповые звонки, поиск по сообщениям и реакции, более чистый звук в звонках и ключи Секретных чатов, которые меняются по ходу разговора, чтобы один украденный ключ не открыл старые сообщения.</p>
+      <p><a href="#televo-protocol-ru">Televo Protocol</a> для Секретных чатов, Секретные группы и Секретные чаты в Televo Web, затем групповые звонки, поиск по сообщениям и реакции.</p>
     </details>
 
     <h2>Пользование Televo</h2>
