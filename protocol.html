@@ -1,0 +1,245 @@
+<title>Televo Protocol 1.0 — specification</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Televo Protocol 1.0: the end-to-end encryption of Televo's Secret Chats, Secret Groups and files. PQXDH, a post-quantum Double Ratchet, sender keys and per-file keys.">
+<link rel="canonical" href="https://gettelevo.space/protocol">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<meta name="theme-color" content="#17161B">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #17161B; --surface: #211F26; --ink: #F4EFE9; --ink-soft: #A39C94;
+    --muted: #716B64; --border: #332F3A; --accent: #E3A085; --accent-strong: #EDB49B;
+  }
+  
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.65;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  nav { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; max-width: 760px; margin: 0 auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 18px;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--accent);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-mark svg { width: 16px; height: 16px; }
+  .nav-back { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .nav-back:hover { text-decoration: underline; }
+
+  header.doc { padding: 56px 0 8px; }
+  h1 {
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: clamp(30px, 5vw, 40px);
+    letter-spacing: -0.02em; margin: 0 0 10px; line-height: 1.15;
+  }
+  .updated { color: var(--muted); font-size: 14px; margin: 0; }
+  .lede { margin-top: 22px; font-size: 16.5px; color: var(--ink-soft); }
+
+  main { padding-bottom: 72px; }
+  h2 {
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 21px;
+    letter-spacing: -0.01em; margin: 44px 0 14px; padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  p { margin: 0 0 16px; color: var(--ink-soft); }
+  strong { color: var(--ink); font-weight: 600; }
+  ul { margin: 0 0 16px; padding-left: 22px; color: var(--ink-soft); }
+  li { margin-bottom: 9px; }
+  a { color: var(--accent); }
+
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 24px; margin-top: 12px;
+  }
+  .contact-card p:last-child { margin-bottom: 0; }
+  .email { font-weight: 600; color: var(--ink); font-size: 17px; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 40px;
+    font-size: 13.5px; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 3px; }
+  .lang-btn { border: none; background: transparent; color: var(--muted); font: 700 12.5px 'Manrope', sans-serif; padding: 6px 11px; border-radius: 99px; cursor: pointer; }
+  .lang-btn.is-active { background: var(--accent); color: #1A1414; }
+  [data-lang] { display: none; }
+  html:not([lang="ru"]) [data-lang="en"], html[lang="ru"] [data-lang="ru"] { display: revert; }
+  .glance { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 14.5px; }
+  .glance th, .glance td { text-align: left; padding: 11px 10px 11px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .glance th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: .03em; }
+  .glance td { color: var(--ink-soft); }
+  .glance td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; padding-right: 16px; }
+  .lang-note { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 12px; margin-top: 18px; }
+</style>
+<style>
+  .spec h2 { margin-top: 2.2em; }
+  .spec h3 { margin-top: 1.6em; }
+  .spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: rgba(127,127,127,.14); padding: .1em .35em; border-radius: 4px; }
+  .spec pre { overflow-x: auto; background: rgba(127,127,127,.12); padding: 14px 16px; border-radius: 10px; }
+  .spec pre code { background: none; padding: 0; }
+  .spec .table { overflow-x: auto; margin: 1em 0; }
+  .spec table { border-collapse: collapse; width: 100%; font-size: .92em; }
+  .spec th, .spec td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid rgba(127,127,127,.25); }
+  .spec th { font-weight: 600; }
+</style>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 012-2h9a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 4v-4H6a2 2 0 01-2-2V5z" fill="#1A1414"/></svg></span>
+      Televo
+    </a>
+    <div class="nav-right">
+      <a class="nav-back" href="/support#televo-protocol">← FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="doc">
+    <h1>Televo Protocol 1.0</h1>
+    <p class="updated">Specification · 6 December 2026 · English</p>
+  </header>
+  <main class="spec">
+<p>The end-to-end encryption of Televo's Secret Chats, Secret Groups and files.</p>
+<p>Status (5 December 2026): specified, implemented as a library with tests (src/lib/protocol), connected to Secret Chats for reading, server key directory live (scripts/sql/096 and 097), devices publish their keys from iOS build 111 and Android build 109. Messages still use version 0 until 1.0 is switched on in an app update. See section 20.</p>
+<p>Televo Protocol is not new cryptography. It is built from published, reviewed designs: PQXDH and the Double Ratchet (Signal) for conversations, a post-quantum ratchet step in the style of Apple's PQ3, Sender Keys (Signal, WhatsApp) for groups, and standard primitives (X25519, Ed25519, ML-KEM-768, HKDF-SHA-256, XChaCha20-Poly1305). Where it departs from those designs it says so, and why. Those departures are what an independent audit should look at first.</p>
+<div class="table"><table><thead><tr><th>Part</th><th>Sections</th></tr></thead><tbody><tr><td>Overview</td><td>1 to 3</td></tr><tr><td>One-to-one sessions</td><td>4 to 12</td></tr><tr><td>Devices</td><td>13</td></tr><tr><td>Secret Groups</td><td>14</td></tr><tr><td>Files, photos and voice</td><td>15</td></tr><tr><td>Notifications</td><td>16</td></tr><tr><td>Server</td><td>17</td></tr><tr><td>What the server sees</td><td>18</td></tr><tr><td>Testing and audit</td><td>19</td></tr><tr><td>Rollout</td><td>20</td></tr></tbody></table></div>
+<h2 id="1-what-1-0-changes">1. What 1.0 changes</h2>
+<p>Version 0 (src/lib/e2e.ts, Secret Chats today) creates one random 32-byte session key per Secret Chat, wraps it to each participant with X25519 + ML-KEM-768, and encrypts every message with that same key using XSalsa20-Poly1305. The server never sees the key. But one key protects the whole chat for its whole life: anyone who obtains it, for example from a stolen unlocked phone or a backup, can read every past and future message.</p>
+<div class="table"><table><thead><tr><th>Property</th><th>Version 0</th><th>Televo Protocol 1.0</th></tr></thead><tbody><tr><td>Server cannot read messages</td><td>yes</td><td>yes</td></tr><tr><td>Post-quantum key agreement</td><td>at chat creation</td><td>at chat creation, and again at a ratchet step after 50 messages or 24 hours</td></tr><tr><td>Forward secrecy (a leaked key does not expose earlier messages)</td><td>no</td><td>yes, per message</td></tr><tr><td>Post-compromise security (the chat heals after a leak)</td><td>no</td><td>yes, after one round trip</td></tr><tr><td>Message length hidden from the server</td><td>no</td><td>size buckets (section 7.4)</td></tr><tr><td>Message bound to its chat</td><td>no</td><td>yes (section 5)</td></tr><tr><td>Start a chat while the other person is offline</td><td>yes</td><td>yes, through prekeys</td></tr><tr><td>Several devices per account, including Televo Web</td><td>no</td><td>yes (section 13)</td></tr><tr><td>Secret Groups</td><td>no</td><td>yes, sender keys (section 14)</td></tr><tr><td>A key per file</td><td>no (session key)</td><td>yes (section 15)</td></tr></tbody></table></div>
+<h2 id="2-goals-and-non-goals">2. Goals and non-goals</h2>
+<p>Goals:</p>
+<ul><li>Confidentiality and integrity of message content against the server, the network and anyone who later steals a key.</li><li>Resistance to "harvest now, decrypt later": recording today's traffic must not let a future quantum computer read it.</li><li>Deniability on par with Signal: message authentication uses shared keys, not signatures.</li><li>Works with Televo's existing account, push and Realtime infrastructure.</li></ul>
+<p>Non-goals for 1.0:</p>
+<ul><li>Hiding who talks to whom, and when, from the server (sealed sender, planned).</li><li>Post-compromise security for groups beyond key rotation (MLS, planned; section 14.5).</li><li>Protection against a compromised phone while it is compromised.</li></ul>
+<h2 id="3-primitives">3. Primitives</h2>
+<p>Domain-separation strings keep the prefix <code>TelevoProtocol_v1_</code> from the first draft of the two-party part; they are part of the wire format and do not change with the document's version.</p>
+<div class="table"><table><thead><tr><th>Purpose</th><th>Primitive</th><th>Implementation</th></tr></thead><tbody><tr><td>Diffie-Hellman</td><td>X25519</td><td>tweetnacl (<code>nacl.scalarMult</code>, <code>nacl.box.keyPair</code>)</td></tr><tr><td>Identity signatures (prekeys only)</td><td>Ed25519</td><td>tweetnacl (<code>nacl.sign</code>)</td></tr><tr><td>Post-quantum KEM</td><td>ML-KEM-768 (FIPS 203)</td><td>CryptoKit on iOS 26+ via expo-televo-crypto; crystals-kyber-js elsewhere</td></tr><tr><td>KDF</td><td>HKDF-SHA-256 (RFC 5869)</td><td>@noble/hashes (new dependency)</td></tr><tr><td>Chain KDF</td><td>HMAC-SHA-256</td><td>@noble/hashes</td></tr><tr><td>Message encryption</td><td>XChaCha20-Poly1305 with associated data</td><td>@noble/ciphers (new dependency)</td></tr><tr><td>Fingerprints</td><td>SHA-512</td><td>@noble/hashes</td></tr></tbody></table></div>
+<p>@noble/hashes and @noble/ciphers are small, dependency-free, audited (Cure53) and run unchanged on iOS, Android and the web. XSalsa20-Poly1305 (v0) has no associated data, which the Double Ratchet needs to bind the header to the ciphertext; XChaCha20-Poly1305 is the same cipher family with that input.</p>
+<p>Every message key is used for exactly one message, so the 24-byte nonce is derived from the key material rather than random (section 7.3).</p>
+<h2 id="4-keys">4. Keys</h2>
+<p>Each device holds the account identity (shared by all of the account's devices, section 13) and its own prekeys:</p>
+<div class="table"><table><thead><tr><th>Key</th><th>Type</th><th>Lifetime</th><th>Published</th></tr></thead><tbody><tr><td>Identity key IK</td><td>X25519 key pair</td><td>the account's lifetime on this device</td><td>yes</td></tr><tr><td>Identity signing key IKsig</td><td>Ed25519 key pair</td><td>same as IK</td><td>yes</td></tr><tr><td>Signed prekey SPK</td><td>X25519 key pair, signed by IKsig together with its id and the device id</td><td>rotated every 7 days; the previous one is kept 14 more days</td><td>yes, with signature</td></tr><tr><td>One-time prekeys OPK</td><td>X25519 key pairs</td><td>single use</td><td>a batch of 100, refilled below 20</td></tr><tr><td>Last-resort PQ prekey PQSPK</td><td>ML-KEM-768 key pair, signed by IKsig together with its id, its one-time flag and the device id</td><td>rotated every 7 days</td><td>yes, with signature</td></tr><tr><td>One-time PQ prekeys PQOPK</td><td>ML-KEM-768 key pairs, signed the same way</td><td>single use</td><td>a batch of 50, refilled below 10</td></tr></tbody></table></div>
+<p>Version 0 had no signing key. 1.0 adds IKsig because prekeys must be signed and X25519 keys cannot sign. IKsig also signs IK ("TelevoProtocol_v1_IK" ‖ IK), so the server cannot pair someone's signing key with a different X25519 identity, and the safety number covers both keys. Converting one key between the two curves, as Signal's XEdDSA does, is avoided to stay with plain tweetnacl.</p>
+<p>Private keys live only on the device. The identity key pair stays where version 0 keeps it (Keychain / Keystore); the prekeys, which are too large for the Keychain one by one, live in a file encrypted with XChaCha20-Poly1305 under a random 32-byte vault key kept in the Keychain / Keystore with device-only access (src/lib/protocolKeys.ts). The existing version 0 X25519 key becomes IK, so a person's safety number does not change when they upgrade.</p>
+<h3 id="4-1-on-the-server">4.1 On the server</h3>
+<p>See section 17.</p>
+<h2 id="5-starting-a-chat-pqxdh">5. Starting a chat: PQXDH</h2>
+<p>Follows Signal's PQXDH specification (revision 3) with Televo's own info string.</p>
+<p>Alice wants to write to Bob, who may be offline.</p>
+<ol><li>Alice calls <code>claim_prekey_bundles(bob)</code> and receives, for each of Bob's devices: the device id, IKb, IKsig_b with IKb's signature, SPKb with its signature, one PQ prekey PQPKb with its signature (a one-time one if available, otherwise the last-resort one) and, if available, one OPKb.</li><li>Alice verifies every signature with IKsig_b, including that IKsig_b signed IKb and that each prekey's signature covers this device id. If any fails, she stops.</li><li>Alice generates an ephemeral X25519 key pair EKa and computes:</li></ol>
+<p>   - DH1 = DH(IKa, SPKb)    - DH2 = DH(EKa, IKb)    - DH3 = DH(EKa, SPKb)    - DH4 = DH(EKa, OPKb), only if an OPK was returned    - (CT, SS) = ML-KEM-768.Encaps(PQPKb)</p>
+<ol><li>SK = HKDF-SHA-256(ikm = F ‖ DH1 ‖ DH2 ‖ DH3 [‖ DH4] ‖ SS, salt = 32 zero bytes, info = "TelevoProtocol_v1_PQXDH_X25519_SHA-256_ML-KEM-768", length = 32), where F is 32 bytes of 0xFF.</li><li>AD = "TelevoProtocol_v1" ‖ IKa ‖ IKb ‖ conversation id (UTF-8). The conversation id binds the session to one chat, so the server cannot move a handshake or a message into another chat between the same two people.</li><li>Alice deletes EKa's private key and every DH output, and starts the Double Ratchet with SK as the root key and SPKb as Bob's first ratchet key.</li><li>Her first message carries an initial header: IKa, EKa, CT, the ids of SPKb, PQPKb and OPKb.</li></ol>
+<p>Bob accepts a first message only if IKa is the identity key his device already knows for Alice (the one verified or first seen on his device, else her profile's), so whoever runs the server cannot open a session in Alice's name. He remembers every first message he accepted (a hash of IKa, EKa and CT) and refuses it a second time; without that, a replay of a first message that used no one-time prekey would open a second session.</p>
+<p>Bob repeats the computation with his private keys, deletes the one-time private keys that were used, and starts his side of the ratchet. If Bob can no longer find a referenced prekey (deleted, or the message was replayed), he rejects the message.</p>
+<h2 id="6-double-ratchet">6. Double Ratchet</h2>
+<p>Follows "The Double Ratchet Algorithm" (Signal, revision 4) with these choices:</p>
+<ul><li>KDF_RK(rk, dh_out) = HKDF-SHA-256(ikm = dh_out, salt = rk, info = "TelevoProtocol_v1_Ratchet", length = 64), split into the new root key and a chain key.</li><li>KDF_CK(ck): message key = HMAC-SHA-256(ck, 0x01), next chain key = HMAC-SHA-256(ck, 0x02).</li><li>Header: { dh: sender's current ratchet public key, pn: length of the previous sending chain, n: message number }.</li><li>Skipped message keys: kept for messages that arrive out of order, up to 1000 per chat and for at most 30 days, then deleted.</li><li>A message is accepted at most once: once its key is used it is deleted, so a replay fails to decrypt.</li></ul>
+<h2 id="7-post-quantum-ratchet-step">7. Post-quantum ratchet step</h2>
+<p>PQXDH protects the start of a chat against a future quantum computer, but a plain Double Ratchet step is X25519 only. 1.0 mixes a fresh ML-KEM-768 secret into the root key from time to time. The step rides on an existing Double Ratchet step instead of happening at an arbitrary message, because the two sides hold the same root key only at those points. This is the approach of Apple's PQ3; Signal's SPQR reaches the same goal differently.</p>
+<h3 id="7-1-ratchet-kem-keys">7.1 Ratchet KEM keys</h3>
+<p>Each side keeps a current ML-KEM-768 key pair (RKEM). Its public key is announced in the <code>kem</code> header field of every message of the first sending chain after it was created. A key is identified by the first 8 bytes of SHA-256 of its public key, as hex (<code>kid</code>).</p>
+<h3 id="7-2-the-step">7.2 The step</h3>
+<p>A Double Ratchet step has two halves: the receiving half, when a message with a new ratchet public key arrives, and the sending half, when the receiver then creates its own new sending chain.</p>
+<p>Sending half. When a new sending chain is created and the sender knows the peer's current RKEM public key, and 50 messages have been sent or 24 hours have passed since the last post-quantum step (or none has happened yet):</p>
+<ol><li>(CT, SS) = ML-KEM-768.Encaps(peer RKEM public key).</li><li>rk, cks = KDF_RK(rk, DH(DHs, DHr) ‖ SS) instead of KDF_RK(rk, DH(DHs, DHr)).</li><li>Every message of this chain carries <code>pq</code> = CT and <code>pqk</code> = the peer key's <code>kid</code>, so losing the first message of the chain does not matter.</li></ol>
+<p>Receiving half. When a message with a new ratchet public key carries <code>pq</code>, the receiver decapsulates it with the RKEM private key named by <code>pqk</code>, computes rk, ckr = KDF_RK(rk, DH(DHs, DHr) ‖ SS), deletes that RKEM private key, generates a new RKEM key pair and announces it in its next sending chain. A <code>pq</code> that names an unknown key makes the message fail to decrypt.</p>
+<p>Because ML-KEM-768 ciphertexts and public keys are about 1.1 KB each, they appear only on the chains where a step happens, not on every message.</p>
+<p>This combination is a design decision of Televo. It is one of the parts an independent audit must review first.</p>
+<h3 id="7-3-message-encryption">7.3 Message encryption</h3>
+<p>For each message key MK:</p>
+<ul><li>(enc_key 32 bytes, nonce 24 bytes) = HKDF-SHA-256(ikm = MK, salt = 32 zero bytes, info = "TelevoProtocol_v1_Message", length = 56)</li><li>ciphertext = XChaCha20-Poly1305(enc_key, nonce, plaintext, ad = AD ‖ encoded header)</li></ul>
+<p>The encoded header is the UTF-8 JSON array <code>[dh, pn, n, kem, pq, pqk]</code>, with <code>null</code> for an absent field, built in that fixed order on both sides.</p>
+<h3 id="7-4-hiding-message-length">7.4 Hiding message length</h3>
+<p>Before encryption the plaintext is padded (ISO/IEC 7816-4: a 0x80 byte, then zeros) up to 64, 128, 256, 512 or 1024 bytes, and beyond that to the next multiple of 1024. The server then learns only a size bucket, not whether a message is "ok" or a long letter. A plaintext whose padding is malformed is rejected like any other failed decryption.</p>
+<p>The header is sent in the clear and authenticated by the AEAD. Hiding headers (the Double Ratchet's header-encryption variant) is left for later.</p>
+<h2 id="8-message-format-one-device">8. Message format (one device)</h2>
+<p>For one recipient device, a 1.0 message is:</p>
+<pre><code>{
+  "v": 1,
+  "h": { "dh": "&lt;base64&gt;", "pn": 0, "n": 0, "kem": "&lt;base64, optional&gt;", "pq": "&lt;base64, optional&gt;", "pqk": "&lt;hex, optional&gt;" },
+  "init": { "ik": "&lt;base64&gt;", "ek": "&lt;base64&gt;", "ct": "&lt;base64&gt;", "spk": 12, "pqpk": 7, "opk": 345 },
+  "c": "&lt;base64 ciphertext&gt;"
+}</code></pre>
+<p><code>init</code> appears only on the first messages, until the sender has received a reply. A version 0 body (<code>{ciphertext, nonce}</code>) has no <code>v</code> field, which is how the two are told apart. <code>messages.body</code> holds one such message per recipient device (section 13.3). Files are described in section 15.</p>
+<h2 id="9-message-history-on-the-device">9. Message history on the device</h2>
+<p>With a ratchet, a message key exists only until the message is decrypted. Downloading an old message from the server again later cannot work. So the device stores each decrypted message locally, in the existing local message store, encrypted at rest under a key kept in the Keychain / Keystore. The server keeps only ciphertext, which it can delete after delivery or when the chat's disappearing timer expires.</p>
+<p>Consequence: reinstalling the app loses Secret Chat history on that device, exactly as today. A new device of the same account joins through section 13; it reads messages sent after it joined.</p>
+<h2 id="10-verifying-the-other-person">10. Verifying the other person</h2>
+<p>The safety number is derived from both identity keys, as in version 0 (<code>computeSafetyNumber</code>), so it stays the same when someone upgrades. 1.0 adds a QR code to compare it by scanning. If a contact's identity key changes, Televo keeps warning before sending, as version 0 does.</p>
+<h2 id="11-what-the-server-sees">11. What the server sees</h2>
+<p>See section 18.</p>
+<h2 id="12-moving-from-version-0-to-1-0">12. Moving from version 0 to 1.0</h2>
+<ol><li>Every client publishes its keys (section 4) once it supports 1.0 (iOS 111, Android 109 and later already do).</li><li>A new Secret Chat uses 1.0 if every device of the other person has published keys, otherwise version 0.</li><li>An existing version 0 chat upgrades automatically: the first time both sides have keys, the next message starts a PQXDH handshake inside the same conversation. Old version 0 messages stay readable with the old session key.</li><li>A conversation records its protocol version so neither side can be talked into falling back to version 0 once 1.0 has been used.</li></ol>
+<h2 id="13-devices">13. Devices</h2>
+<h3 id="13-1-one-identity-several-devices">13.1 One identity, several devices</h3>
+<p>An account has one identity, IK and IKsig, on all of its devices, so it has one safety number. Each device has a number (1 for the first, then 2, 3 and so on, up to 5 devices) and its own prekeys. A prekey's signature covers the device number, so the server cannot present one device's key as another's, and it cannot add a device of its own: it would need IKsig to sign that device's prekeys, and IKsig exists only on the person's devices.</p>
+<h3 id="13-2-linking-a-new-device">13.2 Linking a new device</h3>
+<p>The new device, for example Televo Web in a browser, shows a QR code holding fresh one-use X25519 and ML-KEM-768 public keys. An already signed-in device scans it. The camera is the trusted channel, so those keys are authentic. The scanning device:</p>
+<ol><li>asks the server for a new device number (<code>register_protocol_device</code>);</li><li>computes K = HKDF-SHA-256(DH(EK, QR X25519) ‖ ML-KEM-768.Encaps(QR ML-KEM), info "TelevoProtocol_1.0_DeviceLink");</li><li>seals {IK, IKsig, device number, account id} with XChaCha20-Poly1305 under K, with both QR keys as associated data;</li><li>sends the sealed box through the server.</li></ol>
+<p>Only the new device can open it. Both screens show the same six-digit code derived from the QR keys, so the person can see they are linking the device in their hand. After the hand-over both screens show a second code derived from the sealed box itself (<code>sealedLinkCode</code>); the new device uses the received keys only once the person confirms the codes match. Someone who saw the QR code and swapped in a box of their own would produce a different code. The new device then creates and publishes its own prekeys. Removing a device deletes its prekeys, so nobody can start a new session with it.</p>
+<h3 id="13-3-sending-to-several-devices">13.3 Sending to several devices</h3>
+<p>Sessions are per device pair. A message is encrypted once for every device of every recipient, and for the sender's own other devices, and stored as one row:</p>
+<pre><code>{ "v": 1, "to": { "&lt;account id&gt;.&lt;device id&gt;": { "v": 1, "h": { … }, "c": "…" }, … } }</code></pre>
+<p>Each device reads only its own entry. When a device appears (a new <code>register_protocol_device</code> and published prekeys), senders open a session to it on their next message; it cannot read anything sent before.</p>
+<h2 id="14-secret-groups">14. Secret Groups</h2>
+<h3 id="14-1-sender-keys">14.1 Sender keys</h3>
+<p>A Secret Group uses sender keys, the design Signal and WhatsApp use for groups. Every member device has, per group, its own sending chain: a 32-byte chain key and an Ed25519 key pair.</p>
+<ul><li>Message key and next chain key: KDF_CK (section 6), one step per message.</li><li>Encryption: XChaCha20-Poly1305 of the padded plaintext (section 7.4), key and nonce derived as in section 7.3, associated data = JSON ["TelevoProtocol_1.0_Group", group id, sender device address, key id, message number].</li><li>Signature: Ed25519 over associated data ‖ ciphertext. The chain key is shared by the whole group, so without the signature any member could pretend to be another.</li></ul>
+<p>Message: <code>{ "v": 1, "g": group id, "k": key id, "n": number, "c": ciphertext, "s": signature }</code>.</p>
+<h3 id="14-2-handing-out-sender-keys">14.2 Handing out sender keys</h3>
+<p>A device sends its sender key (key id, current message number, chain key, signing public key) to every other member device over the 1:1 sessions of part 2. Those are post-quantum, so the group is too. The sender of a sender key is the device the 1:1 session belongs to, never a field inside it.</p>
+<h3 id="14-3-members-joining-and-leaving">14.3 Members joining and leaving</h3>
+<ul><li>Someone joins: every member sends them its sender key at its current position. The newcomer cannot compute earlier message keys, so it cannot read earlier messages.</li><li>Someone leaves or is removed: every remaining member creates a new sender key and sends it to the others only. The person who left cannot read anything sent afterwards.</li><li>A device is added to or removed from a member's account: the same as a join or a leave, for that device.</li></ul>
+<h3 id="14-4-rotation">14.4 Rotation</h3>
+<p>A device replaces its own sender key after 1000 messages or 7 days, which bounds what one leaked chain key exposes.</p>
+<h3 id="14-5-limits-and-what-comes-later">14.5 Limits, and what comes later</h3>
+<p>Sender keys give forward secrecy per message (the chain only moves forward) but heal after a compromise only when the key is rotated. MLS (RFC 9420) heals faster in large groups. It is planned once an independently reviewed implementation exists for React Native; until then Televo uses the design that Signal and WhatsApp run at scale.</p>
+<h2 id="15-files-photos-and-voice">15. Files, photos and voice</h2>
+<p>Each file gets its own random 32-byte key. The file is encrypted with XChaCha20-Poly1305 (random 24-byte nonce, stored in front of the ciphertext) and uploaded. The message carries {key, SHA-256 of the encrypted file, size}, inside the end-to-end encrypted payload. The receiver checks the hash before decrypting, so the server can neither read a file nor swap it for another.</p>
+<h2 id="16-notifications">16. Notifications</h2>
+<p>The notification service extension cannot advance a ratchet without racing the app, so a push for a 1.0 message shows "New message" and the sender's name, never the text. The app decrypts when it opens. (Version 0 previews, which the extension can read with the static session key, go away with version 0.)</p>
+<h2 id="17-server">17. Server</h2>
+<p>The key directory (scripts/sql/096, 097) holds public keys only:</p>
+<div class="table"><table><thead><tr><th>Table</th><th>Contents</th></tr></thead><tbody><tr><td>protocol_identity</td><td>IK, IKsig, IKsig's signature of IK, per account</td></tr><tr><td>protocol_devices</td><td>the account's device numbers</td></tr><tr><td>protocol_signed_prekeys</td><td>per device</td></tr><tr><td>protocol_pq_prekeys</td><td>per device, one-time and last-resort</td></tr><tr><td>protocol_one_time_prekeys</td><td>per device</td></tr></tbody></table></div>
+<ul><li>Row-level security: an account writes and reads only its own rows; a key can only be published for a device number the account has.</li><li>Size checks on every key and signature; at most 200 one-time, 120 post-quantum and 10 signed prekeys per device.</li><li><code>claim_prekey_bundles(person)</code> returns one bundle per device and deletes the one-time keys it hands out, in the same transaction. It refuses system accounts, blocked pairs and suspended callers, and allows 30 calls an hour per caller and 5 an hour per caller and person, because every call spends one-time keys.</li><li><code>register_protocol_device()</code> gives a signed-in account its next device number, up to 5 devices.</li></ul>
+<h2 id="18-what-the-server-sees">18. What the server sees</h2>
+<ul><li>Who is in a Secret Chat or Secret Group with whom, and when messages are sent (metadata).</li><li>Each message's size bucket and its cleartext header: ratchet public keys, counters, KEM ciphertexts, group key ids.</li><li>Public keys and prekeys, and how many devices an account has.</li></ul>
+<p>It never sees message text, files, private keys, chain keys or message keys, and it cannot add a device to someone's account.</p>
+<h2 id="19-testing-and-audit">19. Testing and audit</h2>
+<p>The library has tests for: a two-way conversation; post-quantum steps after a burst of messages and after a day; out-of-order, lost and replayed messages; changed headers and ciphertexts; forged bundles, swapped identity keys and device ids; missing prekeys; a message moved to another chat; size buckets; key storage, rotation and refill; device linking; delivery to several devices; groups (late messages, forged signatures, replays, joins and removals, rotation); file keys; and a 400-step random conversation with loss and reordering.</p>
+<p>Before 1.0 is switched on for everyone:</p>
+<ol><li>Interoperability tests: iOS, Android and the web must produce identical bytes for fixed inputs.</li><li>An independent cryptographic audit, starting with the departures from published designs: the post-quantum ratchet step (section 7), the device link (section 13.2), and padding and chat binding.</li><li>This document published unchanged, with the audit report.</li></ol>
+<h2 id="20-rollout">20. Rollout</h2>
+<div class="table"><table><thead><tr><th>Step</th><th>State</th></tr></thead><tbody><tr><td>Specification (this document)</td><td>done</td></tr><tr><td>Library with tests (src/lib/protocol)</td><td>done</td></tr><tr><td>Server key directory (096, 097)</td><td>live</td></tr><tr><td>Devices publish keys (iOS 111, Android 109)</td><td>live, no visible change</td></tr><tr><td>1:1 Secret Chats on 1.0: reading on in iOS 112 and Android 110; sending behind a switch (src/lib/protocolChat.ts), verified end to end against the live server on 5 December 2026</td><td>done</td></tr><tr><td>Linking Televo Web and other devices</td><td>after that</td></tr><tr><td>Secret Groups</td><td>after that</td></tr><tr><td>Audit, then on for everyone</td><td>before the switch is turned on</td></tr></tbody></table></div>
+<p>The switch is turned on only after the current App Store review is approved, because it changes how Secret Chats work.</p>
+<h2 id="references">References</h2>
+<ul><li>Signal, "The PQXDH Key Agreement Protocol", revision 3.</li><li>Signal, "The Double Ratchet Algorithm", revision 4.</li><li>Signal, "SPQR: the Sparse Post-Quantum Ratchet", 2025.</li><li>NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism.</li><li>Signal, "Sender Keys" (as used by Signal and WhatsApp for groups).</li><li>Apple, "iMessage with PQ3", 2024.</li><li>RFC 9420, The Messaging Layer Security (MLS) Protocol.</li><li>RFC 5869, HKDF. RFC 8439, ChaCha20 and Poly1305. draft-irtf-cfrg-xchacha, XChaCha20.</li></ul>
+
+  </main>
+  <footer>
+    <span>© 2026 Televo</span>
+    <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/support">Support</a> · <a href="/">Home</a></span>
+  </footer>
+</div>
