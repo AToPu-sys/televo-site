@@ -456,6 +456,44 @@
   .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: blink 1s infinite; }
   .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
   @keyframes blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+
+  /* marketing sections */
+  .qr{display:none;align-items:center;gap:16px;margin-top:22px;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg-2);width:max-content;max-width:100%}
+  .qr img{width:92px;height:92px;border-radius:8px;display:block}
+  .qr p{margin:0;font-size:14px;color:var(--dim);max-width:22ch}
+  @media (min-width:900px) and (hover:hover){.qr{display:flex}}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+  .chips li{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+  .shot{margin:0}
+  .shot img{width:100%;height:auto;display:block;border-radius:26px;border:1px solid var(--line-2);background:var(--bg-2)}
+  .shot figcaption{margin-top:14px;font-size:14px;color:var(--dim);text-align:center}
+  @media (max-width:760px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;scrollbar-width:none}.shot{flex:0 0 68%;scroll-snap-align:center}}
+  .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+  @media (max-width:860px){.cards3{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);background:var(--bg-2);border-radius:var(--r-lg);padding:28px}
+  .card h3{font-family:var(--serif);font-weight:500;font-size:23px;margin:0 0 10px;line-height:1.2}
+  .card p{margin:0;color:var(--dim)}
+  .num{font-family:var(--mono);font-size:13px;color:var(--cloud);display:block;margin-bottom:18px}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  .two .card ul{margin:0;padding:0;list-style:none}
+  .two .card li{padding:11px 0;border-top:1px solid var(--line);color:var(--dim)}
+  .two .card.is-cloud h3{color:var(--cloud-2)}
+  .two .card.is-secret h3{color:var(--secret-2)}
+  .faq{max-width:760px;margin-top:32px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;padding:20px 36px 20px 0;font-size:18px;position:relative;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;color:var(--cloud)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 22px;color:var(--dim)}
+  .share{margin-top:18px;background:none;border:0;color:var(--cloud-2);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  .stick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:none;transition:transform .25s,visibility .25s}
+  .stick a{display:flex;justify-content:center;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .stick.off{transform:translateY(160%);visibility:hidden}
+  @media (max-width:760px){.stick{display:block}}
+  @media (prefers-reduced-motion:reduce){.stick{transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Televo","operatingSystem":"iOS, Android","applicationCategory":"CommunicationApplication","alternateName":"Televo Messenger","inLanguage":["en","ru"],"keywords":"encrypted messenger, private messenger, secure messenger, end-to-end encryption, post-quantum encryption, зашифрованный мессенджер, приватный мессенджер","description":"Free private encrypted messenger: chats on all your devices, voice and video calls, and end-to-end encrypted Secret Chats with post-quantum key exchange.","url":"https://gettelevo.space/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Televo","url":"https://gettelevo.space/","email":"hello@gettelevo.space"}}
@@ -495,7 +533,7 @@
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <h1 data-i18n="hero.title">A private messenger for you and your people.</h1>
+      <h1 data-i18n="hero.title">Message and call your people. No ads.</h1>
       <p class="hero-sub" data-i18n="hero.sub">Chat, call and send voice messages on iPhone, Android and in your browser. And for the really private stuff, open a Secret Chat that only the two of you can read.<strong>Secret Chat</strong> that only the two of you can read.</p>
       <div class="hero-dl" data-dl>
         <a class="btn btn-ghost" data-dl-ios href="https://apps.apple.com/app/id6809227287" target="_blank" rel="noopener">
@@ -511,7 +549,10 @@
           <span data-i18n="dl.web">Open in browser</span>
         </a>
       </div>
-      <p class="hero-more" data-i18n="hero.more">Free. Fast. Simple.</p>
+      <div class="qr"><img src="/img/qr.svg" alt="QR code to download Televo" width="92" height="92"><p data-i18n="hero.qr">Point your phone camera here to install.</p></div>
+      <ul class="chips">
+        <li data-i18n="chip.free">Free</li><li data-i18n="chip.ads">No ads</li><li data-i18n="chip.secret">Secret Chats</li><li data-i18n="chip.where">iPhone · Android · Web</li>
+      </ul>
     </div>
 
     <div class="phone-col">
@@ -555,6 +596,18 @@
   </div>
 </header>
 
+<section class="sec" id="screens">
+  <div class="wrap">
+    <h2 class="h2 rv" data-i18n="sc.title">This is Televo.</h2>
+    <div class="shots rv">
+      <figure class="shot"><img src="/img/chats.webp" alt="Televo chat list on iPhone" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.1">All your chats in one place</figcaption></figure>
+      <figure class="shot"><img src="/img/chat.webp" alt="A Televo chat with messages and a call" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.2">Messages, voice notes and calls</figcaption></figure>
+      <figure class="shot"><img src="/img/group.webp" alt="A group chat in Televo" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.3">Groups for plans and family</figcaption></figure>
+      <figure class="shot"><img src="/img/calls.webp" alt="Call history in Televo" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.4">Voice and video calls</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="why">
   <div class="wrap">
     <h2 class="h2 rv" data-i18n="why.title">Why Televo?</h2>
@@ -567,6 +620,34 @@
       <article class="tile rv t-future"><div class="tile-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3.5v6c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5v-6L12 2z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-i18n="t.future.h">Future-proof</h3><p data-i18n="t.future.p">Secret Chats use post-quantum encryption, so what you send today stays private for years to come.</p></article>
     </div>
     <p class="hero-more" style="margin-top:32px" data-i18n="why.more"></p>
+  </div>
+</section>
+
+<section class="sec" id="for">
+  <div class="wrap">
+    <h2 class="h2 rv" data-i18n="for.title">Made for the people close to you.</h2>
+    <div class="cards3"><article class="card rv"><h3 data-i18n="for1.h">Family far away</h3><p data-i18n="for1.p">Video calls that ring like normal calls, voice messages for when time zones don’t match.</p></article><article class="card rv"><h3 data-i18n="for2.h">Friends and groups</h3><p data-i18n="for2.p">Make a group, react, find old messages with search. On iPhone, invite by link and call up to 4 people.</p></article><article class="card rv"><h3 data-i18n="for3.h">Private matters</h3><p data-i18n="for3.p">Health, money, documents: open a Secret Chat that only the two of you can read.</p></article></div>
+  </div>
+</section>
+
+<section class="sec" id="chats-kinds">
+  <div class="wrap">
+    <h2 class="h2 rv" data-i18n="two.title">Two kinds of chat. You choose.</h2>
+    <div class="two"><article class="card rv is-cloud"><h3 data-i18n="cl.h">Regular chat</h3><ul><li data-i18n="cl.1">Syncs to your devices</li><li data-i18n="cl.2">History is there on a new phone</li><li data-i18n="cl.3">Groups</li><li data-i18n="cl.4">Encrypted on our servers</li></ul></article><article class="card rv is-secret"><h3 data-i18n="se.h">Secret Chat</h3><ul><li data-i18n="se.1">End-to-end encrypted on your phone</li><li data-i18n="se.2">Televo cannot read it</li><li data-i18n="se.3">Messages can disappear on a timer</li><li data-i18n="se.4">For iPhone and Android, not in the web version</li></ul></article></div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="wrap">
+    <h2 class="h2 rv" data-i18n="st.title">Start in a minute.</h2>
+    <div class="cards3"><article class="card rv"><span class=num>01</span><h3 data-i18n="st1.h">Install</h3><p data-i18n="st1.p">From the App Store, as an Android APK from this site, or just open it in your browser.</p></article><article class="card rv"><span class=num>02</span><h3 data-i18n="st2.h">Invite your people</h3><p data-i18n="st2.p">Send your Televo link, gettelevo.space/u/your-name, or invite straight from your contacts.</p></article><article class="card rv"><span class=num>03</span><h3 data-i18n="st3.h">Talk</h3><p data-i18n="st3.p">Write, call, send voice messages. Switch to a Secret Chat whenever you need to.</p></article></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <h2 class="h2 rv" data-i18n="faq.title">Questions people ask.</h2>
+    <div class="faq"><details><summary data-i18n="q1">Is Televo really free?</summary><p data-i18n="a1">Yes. Personal chats and calls are free, and there are no ads.</p></details><details><summary data-i18n="q2">Can Televo read my messages?</summary><p data-i18n="a2">Secret Chats: no, only you and the other person hold the keys. Regular chats are encrypted on our servers so they can sync; we don’t use them for ads or sell them. For anything sensitive, use a Secret Chat.</p></details><details><summary data-i18n="q3">Is it on Android?</summary><p data-i18n="a3">Yes, as an APK you download from this site. It is not on Google Play, and the newest features arrive on iPhone first.</p></details><details><summary data-i18n="q4">What if my friends aren’t on Televo?</summary><p data-i18n="a4">Send them gettelevo.space/get. It opens the right download for their phone.</p></details><details><summary data-i18n="q5">Can I use it on a computer?</summary><p data-i18n="a5">Yes, at web.gettelevo.space, for regular chats and voice calls. Secret Chats stay on phones.</p></details><details><summary data-i18n="q6">What happens if I lose my phone?</summary><p data-i18n="a6">Sign in on a new one and your regular chats are there. Secret Chats stay only on the phone where they were.</p></details></div>
   </div>
 </section>
 
@@ -588,10 +669,12 @@
           <span data-i18n="dl.web">Open in browser</span>
         </a>
     </div>
+    <div style="text-align:center"><button type="button" class="share" id="share" data-i18n="share.btn">Send Televo to a friend</button></div>
     <div class="dl-notes"><p data-i18n="dl.note">Televo is free on the App Store for iPhone.</p></div>
   </div>
 </section>
 </main>
+<div class="stick off" id="stick"><a class="btn btn-primary" href="/get" data-i18n="stick">Get Televo free</a></div>
 
 <footer>
   <div class="wrap">
@@ -606,7 +689,7 @@
         <div class="f-col"><h4 data-i18n="footer.contact">Contact</h4><a href="/support" data-i18n="footer.support">Support &amp; FAQ</a><a href="mailto:hello@gettelevo.space">hello@gettelevo.space</a></div>
       </div>
     </div>
-    <div class="f-bottom"><span data-i18n="footer.copy">© 2026 Televo. Built for people, not ad networks.</span><span>v1.0.0</span></div>
+    <div class="f-bottom"><span data-i18n="footer.copy">© 2026 Televo. Built for people, not ad networks.</span></div>
   </div>
 </footer>
 
@@ -672,6 +755,59 @@
       'footer.support': 'Support &amp; FAQ',
       'footer.copy': '© 2026 Televo. Built for people, not ad networks.',
 
+      "hero.title": "Message and call your people. No ads.",
+      "hero.qr": "Point your phone camera here to install.",
+      "chip.free": "Free",
+      "chip.ads": "No ads",
+      "chip.secret": "Secret Chats",
+      "chip.where": "iPhone · Android · Web",
+      "sc.title": "This is Televo.",
+      "sc.1": "All your chats in one place",
+      "sc.2": "Messages, voice notes and calls",
+      "sc.3": "Groups for plans and family",
+      "sc.4": "Voice and video calls",
+      "for.title": "Made for the people close to you.",
+      "for1.h": "Family far away",
+      "for1.p": "Video calls that ring like normal calls, voice messages for when time zones don’t match.",
+      "for2.h": "Friends and groups",
+      "for2.p": "Make a group, react, find old messages with search. On iPhone, invite by link and call up to 4 people.",
+      "for3.h": "Private matters",
+      "for3.p": "Health, money, documents: open a Secret Chat that only the two of you can read.",
+      "two.title": "Two kinds of chat. You choose.",
+      "cl.h": "Regular chat",
+      "cl.1": "Syncs to your devices",
+      "cl.2": "History is there on a new phone",
+      "cl.3": "Groups",
+      "cl.4": "Encrypted on our servers",
+      "se.h": "Secret Chat",
+      "se.1": "End-to-end encrypted on your phone",
+      "se.2": "Televo cannot read it",
+      "se.3": "Messages can disappear on a timer",
+      "se.4": "For iPhone and Android, not in the web version",
+      "st.title": "Start in a minute.",
+      "st1.h": "Install",
+      "st1.p": "From the App Store, as an Android APK from this site, or just open it in your browser.",
+      "st2.h": "Invite your people",
+      "st2.p": "Send your Televo link, gettelevo.space/u/your-name, or invite straight from your contacts.",
+      "st3.h": "Talk",
+      "st3.p": "Write, call, send voice messages. Switch to a Secret Chat whenever you need to.",
+      "faq.title": "Questions people ask.",
+      "q1": "Is Televo really free?",
+      "a1": "Yes. Personal chats and calls are free, and there are no ads.",
+      "q2": "Can Televo read my messages?",
+      "a2": "Secret Chats: no, only you and the other person hold the keys. Regular chats are encrypted on our servers so they can sync; we don’t use them for ads or sell them. For anything sensitive, use a Secret Chat.",
+      "q3": "Is it on Android?",
+      "a3": "Yes, as an APK you download from this site. It is not on Google Play, and the newest features arrive on iPhone first.",
+      "q4": "What if my friends aren’t on Televo?",
+      "a4": "Send them gettelevo.space/get. It opens the right download for their phone.",
+      "q5": "Can I use it on a computer?",
+      "a5": "Yes, at web.gettelevo.space, for regular chats and voice calls. Secret Chats stay on phones.",
+      "q6": "What happens if I lose my phone?",
+      "a6": "Sign in on a new one and your regular chats are there. Secret Chats stay only on the phone where they were.",
+      "share.btn": "Send Televo to a friend",
+      "share.done": "Link copied",
+      "share.text": "Join me on Televo, a free messenger without ads:",
+      "stick": "Get Televo free",
     },
     ru: {
       'dl.web': 'Открыть в браузере',
@@ -733,6 +869,59 @@
       'footer.support': 'Поддержка и вопросы',
       'footer.copy': '© 2026 Televo. Сделано для людей, а не для рекламных сетей.',
 
+      "hero.title": "Пишите и звоните своим. Без рекламы.",
+      "hero.qr": "Наведите камеру телефона, чтобы установить.",
+      "chip.free": "Бесплатно",
+      "chip.ads": "Без рекламы",
+      "chip.secret": "Секретные чаты",
+      "chip.where": "iPhone · Android · Веб",
+      "sc.title": "Это Televo.",
+      "sc.1": "Все переписки в одном месте",
+      "sc.2": "Сообщения, голосовые и звонки",
+      "sc.3": "Группы для планов и семьи",
+      "sc.4": "Голосовые и видеозвонки",
+      "for.title": "Для тех, кто вам близок.",
+      "for1.h": "Родные далеко",
+      "for1.p": "Видеозвонки приходят как обычные, а голосовые выручают, когда не совпадают часовые пояса.",
+      "for2.h": "Друзья и группы",
+      "for2.p": "Создайте группу, ставьте реакции, находите старое поиском. На iPhone можно звать по ссылке и созваниваться вчетвером.",
+      "for3.h": "Личное",
+      "for3.p": "Здоровье, деньги, документы: откройте Секретный чат, который прочитаете только вы двое.",
+      "two.title": "Два вида чатов. Выбираете вы.",
+      "cl.h": "Обычный чат",
+      "cl.1": "Синхронизируется между устройствами",
+      "cl.2": "История на месте на новом телефоне",
+      "cl.3": "Группы",
+      "cl.4": "Зашифрован на наших серверах",
+      "se.h": "Секретный чат",
+      "se.1": "Сквозное шифрование на телефоне",
+      "se.2": "Televo не может его прочитать",
+      "se.3": "Сообщения могут исчезать по таймеру",
+      "se.4": "На iPhone и Android, в веб-версии нет",
+      "st.title": "Начать можно за минуту.",
+      "st1.h": "Установите",
+      "st1.p": "Из App Store, APK для Android с этого сайта или просто откройте в браузере.",
+      "st2.h": "Позовите своих",
+      "st2.p": "Отправьте свою ссылку gettelevo.space/u/ваше-имя или пригласите прямо из контактов.",
+      "st3.h": "Общайтесь",
+      "st3.p": "Пишите, звоните, отправляйте голосовые. Когда нужно, переходите в Секретный чат.",
+      "faq.title": "Частые вопросы.",
+      "q1": "Televo правда бесплатный?",
+      "a1": "Да. Личная переписка и звонки бесплатны, рекламы нет.",
+      "q2": "Может ли Televo читать мои сообщения?",
+      "a2": "Секретные чаты — нет: ключи только у вас и собеседника. Обычные чаты зашифрованы на наших серверах, чтобы синхронизироваться; мы не используем их для рекламы и не продаём. Для самого важного открывайте Секретный чат.",
+      "q3": "Есть ли версия для Android?",
+      "a3": "Да, это APK, который скачивается с этого сайта. В Google Play его нет, а новые функции сначала появляются на iPhone.",
+      "q4": "А если друзей нет в Televo?",
+      "a4": "Отправьте им gettelevo.space/get — ссылка откроет нужную загрузку для их телефона.",
+      "q5": "Можно пользоваться на компьютере?",
+      "a5": "Да, на web.gettelevo.space: обычные чаты и голосовые звонки. Секретные чаты остаются на телефонах.",
+      "q6": "Что будет, если я потеряю телефон?",
+      "a6": "Войдите на новом, и обычные чаты будут на месте. Секретные остаются только на том телефоне, где они были.",
+      "share.btn": "Отправить Televo другу",
+      "share.done": "Ссылка скопирована",
+      "share.text": "Переходи в Televo, бесплатный мессенджер без рекламы:",
+      "stick": "Скачать Televo бесплатно",
     }
   };
 
@@ -810,22 +999,22 @@
       d.appendChild(tm); return add(d);
     }
     var steps = [
-      [700, function () { typing(); }],
-      [1100, function () { body.removeChild(body.lastChild); text('b-in', 'lp.m1'); }],
-      [1300, function () { text('b-out', 'lp.m2'); }],
-      [1200, function () { text('b-in', 'lp.m3'); }],
-      [1400, function () { voice(); }],
+      [900, function () { typing(); }],
+      [1100, function () { body.removeChild(body.lastChild); text('b-in', 'lp.m3'); }],
+            [1400, function () { voice(); }],
       [1800, function () { if (!userPicked) setMode('secret'); }],
       [1200, function () { timed('lp.m4'); }],
       [2600, function () { var last = body.lastChild; last.classList.remove('pop'); last.classList.add('vanish'); setTimeout(function () { if (last.parentNode) last.parentNode.removeChild(last); }, 1100); }],
       [1500, function () { callSub.innerHTML = t('lp.calling'); call.classList.add('on'); }],
       [2200, function () { call.classList.add('accepted'); callSub.innerHTML = t('lp.connected'); }],
       [1600, function () { call.classList.remove('on', 'accepted'); }],
-      [1200, function () { body.innerHTML = ''; if (!userPicked) setMode('cloud'); }]
+      [1200, function () { body.innerHTML = ''; if (!userPicked) setMode('cloud'); text('b-in', 'lp.m1'); text('b-out', 'lp.m2'); }]
     ];
     if (reduce) {
       text('b-in', 'lp.m1'); text('b-out', 'lp.m2'); text('b-in', 'lp.m3'); return;
     }
+    function seed() { text('b-in', 'lp.m1'); text('b-out', 'lp.m2'); }
+    seed();
     var i = 0, timer = null, visible = true;
     function next() {
       if (!visible) { timer = null; return; }
@@ -844,6 +1033,23 @@
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
     els.forEach(function (e) { io.observe(e); });
+  })();
+  // Share button and the phone-size download bar.
+  (function () {
+    var b = document.getElementById('share');
+    function t(k) { return I18N[window.__televoLang || 'en'][k]; }
+    b.addEventListener('click', function () {
+      var url = 'https://gettelevo.space/get';
+      if (navigator.share) { navigator.share({ text: t('share.text'), url: url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(t('share.text') + ' ' + url).then(function () { b.textContent = t('share.done'); });
+    });
+    var stick = document.getElementById('stick'), seen = {};
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen[e.target.className] = e.isIntersecting; });
+      stick.classList.toggle('off', Object.keys(seen).some(function (k) { return seen[k]; }));
+    });
+    document.querySelectorAll('.hero-dl, .dl-buttons, footer').forEach(function (e) { if (!e.className) e.className = 'site-foot'; io.observe(e); });
   })();
 </script>
 </body>
