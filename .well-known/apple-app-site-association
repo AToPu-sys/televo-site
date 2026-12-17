@@ -4,7 +4,9 @@
       {
         "appID": "P37BNY7C4J.com.televo.app",
         "paths": [
-          "/auth/*"
+          "/auth/*",
+          "/u/*",
+          "/join/*"
         ]
       }
     ]

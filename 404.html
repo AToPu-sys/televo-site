@@ -47,11 +47,35 @@
   <div class="mark">
     <svg viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 012-2h9a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 4v-4H6a2 2 0 01-2-2V5z" fill="#1A1414"/></svg>
   </div>
-  <h1>Page not found</h1>
-  <p>This page doesn't exist, but Televo does. Get it free on iPhone and Android.</p>
+  <h1 id="t">Page not found</h1>
+  <p id="d">This page doesn't exist, but Televo does. Get it free on iPhone.</p>
   <div class="links">
-    <a class="btn btn-primary" href="/get">Download Televo</a>
+    <a class="btn btn-primary" id="open" href="/get">Download Televo</a>
+    <a class="btn btn-ghost" id="store" href="https://apps.apple.com/app/id6809227287" hidden>Get it on the App Store</a>
     <a class="btn btn-ghost" href="/">Homepage</a>
     <a class="btn btn-ghost" href="/support">Support</a>
   </div>
 </div>
+<script>
+  // Televo links: gettelevo.space/u/<name> (a person) and /join/<code> (a group).
+  // Opens the app through its own address; without the app, the App Store.
+  (function () {
+    var m = location.pathname.match(/^\/(u|join)\/([^\/]+)\/?$/);
+    if (!m) return;
+    var ru = (navigator.language || "").toLowerCase().indexOf("ru") === 0;
+    var person = m[1] === "u";
+    document.title = "Televo";
+    document.getElementById("t").textContent = ru
+      ? (person ? "Открыть профиль в Televo" : "Вступить в группу в Televo")
+      : (person ? "Open this profile in Televo" : "Join this group in Televo");
+    document.getElementById("d").textContent = ru
+      ? "Нажмите кнопку, чтобы открыть Televo. Приложения ещё нет? Оно бесплатное на iPhone."
+      : "Tap the button to open Televo. Don't have it yet? It's free on iPhone.";
+    var open = document.getElementById("open");
+    open.textContent = ru ? "Открыть в Televo" : "Open in Televo";
+    open.href = "televo://" + m[1] + "/" + m[2];
+    var store = document.getElementById("store");
+    store.hidden = false;
+    store.textContent = ru ? "Скачать в App Store" : "Get it on the App Store";
+  })();
+</script>
