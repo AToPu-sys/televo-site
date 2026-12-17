@@ -464,11 +464,6 @@
   @media (min-width:900px) and (hover:hover){.qr{display:flex}}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
   .chips li{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-  .shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
-  .shot{margin:0}
-  .shot img{width:100%;height:auto;display:block;border-radius:26px;border:1px solid var(--line-2);background:var(--bg-2)}
-  .shot figcaption{margin-top:14px;font-size:14px;color:var(--dim);text-align:center}
-  @media (max-width:760px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;scrollbar-width:none}.shot{flex:0 0 68%;scroll-snap-align:center}}
   .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
   @media (max-width:860px){.cards3{grid-template-columns:1fr}}
   .card{border:1px solid var(--line);background:var(--bg-2);border-radius:var(--r-lg);padding:28px}
@@ -595,18 +590,6 @@
     </div>
   </div>
 </header>
-
-<section class="sec" id="screens">
-  <div class="wrap">
-    <h2 class="h2 rv" data-i18n="sc.title">This is Televo.</h2>
-    <div class="shots rv">
-      <figure class="shot"><img src="/img/chats.webp" alt="Televo chat list on iPhone" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.1">All your chats in one place</figcaption></figure>
-      <figure class="shot"><img src="/img/chat.webp" alt="A Televo chat with messages and a call" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.2">Messages, voice notes and calls</figcaption></figure>
-      <figure class="shot"><img src="/img/group.webp" alt="A group chat in Televo" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.3">Groups for plans and family</figcaption></figure>
-      <figure class="shot"><img src="/img/calls.webp" alt="Call history in Televo" width="560" height="1217" loading="lazy"><figcaption data-i18n="sc.4">Voice and video calls</figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <section class="sec" id="why">
   <div class="wrap">
@@ -761,11 +744,6 @@
       "chip.ads": "No ads",
       "chip.secret": "Secret Chats",
       "chip.where": "iPhone · Android · Web",
-      "sc.title": "This is Televo.",
-      "sc.1": "All your chats in one place",
-      "sc.2": "Messages, voice notes and calls",
-      "sc.3": "Groups for plans and family",
-      "sc.4": "Voice and video calls",
       "for.title": "Made for the people close to you.",
       "for1.h": "Family far away",
       "for1.p": "Video calls that ring like normal calls, voice messages for when time zones don’t match.",
@@ -875,11 +853,6 @@
       "chip.ads": "Без рекламы",
       "chip.secret": "Секретные чаты",
       "chip.where": "iPhone · Android · Веб",
-      "sc.title": "Это Televo.",
-      "sc.1": "Все переписки в одном месте",
-      "sc.2": "Сообщения, голосовые и звонки",
-      "sc.3": "Группы для планов и семьи",
-      "sc.4": "Голосовые и видеозвонки",
       "for.title": "Для тех, кто вам близок.",
       "for1.h": "Родные далеко",
       "for1.p": "Видеозвонки приходят как обычные, а голосовые выручают, когда не совпадают часовые пояса.",
@@ -958,7 +931,7 @@
     var ua = navigator.userAgent || '';
     var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var isAndroid = /Android/.test(ua);
-    var sel = isIOS ? '[data-dl-ios]' : isAndroid ? '[data-dl-android]' : '[data-dl-web]';
+    var sel = isAndroid ? '[data-dl-android]' : '[data-dl-ios]';
     document.querySelectorAll('[data-dl]').forEach(function (box) {
       var p = box.querySelector(sel);
       if (!p) return;
