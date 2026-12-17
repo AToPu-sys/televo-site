@@ -1,0 +1,81 @@
+<title>You’re invited to Televo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<meta name="theme-color" content="#17161B">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #17161B; --surface: #211F26; --ink: #F4EFE9; --ink-soft: #A39C94;
+    --muted: #716B64; --border: #332F3A; --accent: #E3A085; --accent-strong: #EDB49B;
+  }
+  
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: grid; place-items: center; padding: 24px; text-align: center;
+  }
+  .mark {
+    width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 28px;
+    background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .mark svg { width: 32px; height: 32px; }
+  h1 {
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 30px;
+    letter-spacing: -0.02em; margin: 0 0 12px;
+  }
+  p { color: var(--ink-soft); margin: 0 0 32px; font-size: 16px; line-height: 1.6; }
+  .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; padding: 12px 24px; border-radius: 12px;
+    text-decoration: none; font-weight: 600; font-size: 14.5px;
+  }
+  .btn-primary { background: var(--accent); color: #1A1414; }
+  .btn-primary:hover { background: var(--accent-strong); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+
+<div>
+  <div class="mark">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 012-2h9a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 4v-4H6a2 2 0 01-2-2V5z" fill="#1A1414"/></svg>
+  </div>
+  <h1 id="t">Page not found</h1>
+  <p id="d">This page doesn't exist, but Televo does. Get it free on iPhone.</p>
+  <div class="links">
+    <a class="btn btn-primary" id="open" href="/get">Download Televo</a>
+    <a class="btn btn-ghost" id="store" href="https://apps.apple.com/app/id6809227287" hidden>Get it on the App Store</a>
+    <a class="btn btn-ghost" href="/">Homepage</a>
+    <a class="btn btn-ghost" href="/support">Support</a>
+  </div>
+</div>
+<script>
+  // Televo links: gettelevo.space/u/<name> (a person) and /join/<code> (a group).
+  // Opens the app through its own address; without the app, the App Store.
+  (function () {
+    var m = location.pathname.match(/^\/(u|join)\/([^\/]+)\/?$/);
+    if (!m) return;
+    var ru = (navigator.language || "").toLowerCase().indexOf("ru") === 0;
+    var person = m[1] === "u";
+    document.title = "Televo";
+    document.getElementById("t").textContent = ru
+      ? (person ? "Открыть профиль в Televo" : "Вступить в группу в Televo")
+      : (person ? "Open this profile in Televo" : "Join this group in Televo");
+    document.getElementById("d").textContent = ru
+      ? "Нажмите кнопку, чтобы открыть Televo. Приложения ещё нет? Оно бесплатное на iPhone."
+      : "Tap the button to open Televo. Don't have it yet? It's free on iPhone.";
+    var open = document.getElementById("open");
+    open.textContent = ru ? "Открыть в Televo" : "Open in Televo";
+    open.href = "televo://" + m[1] + "/" + m[2];
+    var store = document.getElementById("store");
+    store.hidden = false;
+    store.textContent = ru ? "Скачать в App Store" : "Get it on the App Store";
+  })();
+</script>
