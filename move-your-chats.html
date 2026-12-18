@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>How to move your chats to Televo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Moving to Televo: sign up, find friends from your contacts, invite people with a link, bring your groups. What carries over and what honestly doesn&#x27;t.">
+<link rel="canonical" href="https://gettelevo.space/move-your-chats">
+<meta property="og:title" content="How to move your chats to Televo">
+<meta property="og:description" content="Moving to Televo: sign up, find friends from your contacts, invite people with a link, bring your groups. What carries over and what honestly doesn&#x27;t.">
+<meta property="og:image" content="https://gettelevo.space/og-image.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<meta name="theme-color" content="#17161B">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #17161B; --surface: #211F26; --ink: #F4EFE9; --ink-soft: #A39C94;
+    --muted: #716B64; --border: #332F3A; --accent: #E3A085; --accent-strong: #EDB49B;
+  }
+  
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.65;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  nav { border-bottom: 1px solid var(--border); background: var(--surface); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; max-width: 760px; margin: 0 auto;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 18px;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--accent);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-mark svg { width: 16px; height: 16px; }
+  .nav-back { font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .nav-back:hover { text-decoration: underline; }
+
+  header.doc { padding: 56px 0 8px; }
+  h1 {
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: clamp(30px, 5vw, 40px);
+    letter-spacing: -0.02em; margin: 0 0 12px; line-height: 1.15;
+  }
+  .lede { font-size: 16.5px; color: var(--ink-soft); margin: 0; }
+
+  main { padding-bottom: 72px; }
+
+  .contact-hero {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 28px; margin-top: 32px;
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .contact-hero .icon {
+    width: 48px; height: 48px; border-radius: 13px; background: var(--accent-glow);
+    display: grid; place-items: center; color: var(--accent-strong); flex-shrink: 0;
+  }
+  .contact-hero .icon svg { width: 24px; height: 24px; }
+  .contact-hero .body { flex: 1; min-width: 220px; }
+  .contact-hero h2 {
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 18px;
+    margin: 0 0 4px; border: none; padding: 0;
+  }
+  .contact-hero p { margin: 0; font-size: 14.5px; }
+  .mail-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #1A1414; text-decoration: none;
+    padding: 12px 22px; border-radius: 11px; font-weight: 600; font-size: 14.5px;
+    white-space: nowrap;
+  }
+  .mail-btn:hover { background: var(--accent-strong); }
+
+  h2 {
+    font-family: 'Lora', Georgia, serif; font-weight: 500; font-size: 21px;
+    letter-spacing: -0.01em; margin: 48px 0 6px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  p { margin: 0 0 16px; color: var(--ink-soft); }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--accent); }
+
+  details {
+    border-bottom: 1px solid var(--border); padding: 4px 0;
+  }
+  summary {
+    cursor: pointer; padding: 15px 0; font-weight: 600; font-size: 15.5px;
+    list-style: none; display: flex; justify-content: space-between;
+    align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; color: var(--muted); font-size: 20px; font-weight: 400;
+    flex-shrink: 0; line-height: 1;
+  }
+  details[open] summary::after { content: '−'; }
+  details p { font-size: 14.5px; padding-bottom: 6px; }
+  details p:last-child { margin-bottom: 8px; }
+
+  .response-note {
+    background: var(--accent-glow); border-radius: 12px;
+    padding: 16px 20px; margin-top: 28px; font-size: 14.5px; color: var(--ink-soft);
+  }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 40px;
+    font-size: 13.5px; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 3px; }
+  .lang-btn { border: none; background: transparent; color: var(--muted); font: 700 12.5px 'Manrope', sans-serif; padding: 6px 11px; border-radius: 99px; cursor: pointer; }
+  .lang-btn.is-active { background: var(--accent); color: #1A1414; }
+  [data-lang] { display: none; }
+  html:not([lang="ru"]) [data-lang="en"], html[lang="ru"] [data-lang="ru"] { display: revert; }
+  .glance { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 14.5px; }
+  .glance th, .glance td { text-align: left; padding: 11px 10px 11px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .glance th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: .03em; }
+  .glance td { color: var(--ink-soft); }
+  .glance td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; padding-right: 16px; }
+  .faq-search {
+    width: 100%; margin: 4px 0 10px; padding: 13px 16px 13px 42px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;
+    color: var(--ink); font: 500 15px 'Manrope', sans-serif; outline: none;
+  }
+  .faq-search:focus { border-color: var(--accent); }
+  .faq-empty { display: none; font-size: 14.5px; color: var(--muted); padding: 14px 0; }
+  .faq-empty.is-visible { display: block; }
+  summary:focus-visible, .faq-search:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .lang-note { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 12px; margin-top: 18px; }
+</style>
+<style>.cta{margin:28px 0 8px}.more{margin-top:36px;font-size:14.5px}.more a{display:inline-block;margin-right:14px}ol.steps{padding-left:20px;color:var(--ink-soft)}ol.steps li{margin-bottom:10px}ul.plain{padding-left:20px;color:var(--ink-soft)}ul.plain li{margin-bottom:8px}</style>
+<script>(function(){var l;try{l=localStorage.getItem('televo-lang')}catch(e){}if(l!=='ru'&&l!=='en'){l=(navigator.language||'en').toLowerCase().indexOf('ru')===0?'ru':'en'}document.documentElement.lang=l})();</script>
+<script>(function(){if(document.documentElement.lang==='ru'){document.title='Как перейти в Televo и позвать друзей';var m=document.querySelector('meta[name=description]');if(m)m.content='Как перейти в Televo: регистрация, поиск друзей по контактам, приглашение по ссылке, перенос групп. Что переносится, а что нет.';}})();</script>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 012-2h9a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 4v-4H6a2 2 0 01-2-2V5z" fill="#1A1414"/></svg></span>
+      Televo
+    </a>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+        <button type="button" class="lang-btn" data-lang-btn="ru">RU</button>
+      </div>
+      <a class="nav-back" href="/"><span data-lang="en">← Home</span><span data-lang="ru">← На главную</span></a>
+    </div>
+  </div>
+</nav>
+<div class="wrap"><main>
+<div data-lang="en">
+<header class="doc">
+<h1>How to move to Televo</h1>
+
+<p class="lede">You can be chatting with your people in a few minutes. Here is the honest version, including what does not carry over.</p>
+</header>
+
+<h2>Step by step</h2>
+<ol class="steps">
+<li><strong>Install Televo</strong> from the App Store, or download the Android app from the home page.</li>
+<li><strong>Sign in with your email.</strong> A 6-digit code arrives by email; enter it. Add your phone number when asked.</li>
+<li><strong>Find friends.</strong> Allow contacts and Televo shows who from your address book is already here. Only hashes of numbers are compared, so nobody's number is exposed.</li>
+<li><strong>Invite the rest with a link.</strong> Your profile has a link of the form gettelevo.space/u/yourname. Send it anywhere; whoever opens it can write to you.</li>
+<li><strong>Bring a group.</strong> Create a group and share its invite link. Anyone with an active link can join, and an admin can revoke the link at any time.</li>
+</ol>
+<h2>What does not carry over</h2>
+<p>Televo cannot import message history from another messenger. Keep the old app for the old history and start the new conversation in Televo. Secret Chats are tied to one phone, so when you change phones they stay behind; regular chats come with you when you sign in.</p>
+<div class="cta"><a class="mail-btn" href="/go/seo-move">Get Televo</a></div>
+</div>
+<div data-lang="ru">
+<header class="doc">
+<h1>Как перейти в Televo</h1>
+
+<p class="lede">Через несколько минут вы уже будете переписываться со своими. Здесь всё по-честному, включая то, что не переносится.</p>
+</header>
+
+<h2>По шагам</h2>
+<ol class="steps">
+<li><strong>Установите Televo</strong> из App Store или скачайте приложение для Android на главной странице.</li>
+<li><strong>Войдите по почте.</strong> На почту придёт 6-значный код, введите его. Когда спросят, добавьте номер телефона.</li>
+<li><strong>Найдите друзей.</strong> Разрешите доступ к контактам, и Televo покажет, кто из вашей записной книжки уже здесь. Сравниваются только хеши номеров, поэтому чужие номера не раскрываются.</li>
+<li><strong>Остальных позовите ссылкой.</strong> У вашего профиля есть ссылка вида gettelevo.space/u/имя. Отправьте её куда угодно: тот, кто её откроет, сможет вам написать.</li>
+<li><strong>Перенесите группу.</strong> Создайте группу и поделитесь ссылкой-приглашением. Вступить может любой, у кого есть действующая ссылка, а админ может отозвать её в любой момент.</li>
+</ol>
+<h2>Что не переносится</h2>
+<p>Televo не умеет импортировать историю сообщений из другого мессенджера. Старую переписку оставьте в старом приложении, а новый разговор начните в Televo. Секретные чаты привязаны к одному телефону, поэтому при смене телефона остаются на старом; обычные чаты приедут с вами, как только вы войдёте.</p>
+<div class="cta"><a class="mail-btn" href="/go/seo-move">Скачать Televo</a></div>
+</div>
+<div class="more"><span data-lang="en">More: </span><span data-lang="ru">Ещё: </span><a href="/messenger-without-ads"><span data-lang="en">A messenger without ads</span><span data-lang="ru">Мессенджер без рекламы</span></a><a href="/phone-number-confirmation"><span data-lang="en">How phone number confirmation works</span><span data-lang="ru">Как работает подтверждение номера</span></a></div>
+</main>
+<footer>
+<span>© 2026 Televo</span>
+<span>
+<a href="/privacy"><span data-lang="en">Privacy</span><span data-lang="ru">Конфиденциальность</span></a> ·
+<a href="/terms"><span data-lang="en">Terms</span><span data-lang="ru">Условия</span></a> ·
+<a href="/support"><span data-lang="en">Support</span><span data-lang="ru">Поддержка</span></a> ·
+<a href="/"><span data-lang="en">Home</span><span data-lang="ru">Главная</span></a>
+</span>
+</footer>
+</div>
+<script>
+  (function () {
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    function sync() { btns.forEach(function (b) { b.classList.toggle('is-active', document.documentElement.lang === b.getAttribute('data-lang-btn')); }); }
+    btns.forEach(function (b) { b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang-btn'); document.documentElement.lang = l;
+      try { localStorage.setItem('televo-lang', l); } catch (e) {} sync(); }); });
+    sync();
+  })();
+</script>
+</body>
+</html>
